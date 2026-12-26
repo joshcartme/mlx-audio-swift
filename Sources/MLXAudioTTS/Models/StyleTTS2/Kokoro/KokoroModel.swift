@@ -18,7 +18,7 @@ public final class KokoroModel: Module, SpeechGenerationModel, @unchecked Sendab
     private let modelDirectory: URL?
     private var voiceCache: [String: MaterializedArray] = [:]
     private let voiceCacheLock = NSLock()
-    private let maxTokenCount = 510
+    let maxTokenCount = 510
     public private(set) var textProcessor: TextProcessor?
 
     /// Speed multiplier for speech rate. Higher = faster.

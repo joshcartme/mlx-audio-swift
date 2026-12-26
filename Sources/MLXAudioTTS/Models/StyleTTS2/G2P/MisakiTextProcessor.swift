@@ -15,7 +15,14 @@ public final class MisakiTextProcessor: TextProcessor, @unchecked Sendable {
         self.cache = cache
     }
 
+    /// Uses the G2P files already in `directory`, and never downloads any.
+    public init(directory: URL) {
+        self.cache = .default
+        self.resourceDirectory = directory
+    }
+
     public func prepare() async throws {
+        if lock.withLock({ resourceDirectory }) != nil { return }
         let dir = try await ModelUtils.resolveOrDownloadModel(
             repoID: Self.g2pRepo,
             requiredExtension: "safetensors",
@@ -27,10 +34,12 @@ public final class MisakiTextProcessor: TextProcessor, @unchecked Sendable {
     }
 
     public func process(text: String, language: String?) throws -> String {
+        try phonemize(text: text, language: language).phonemes
+    }
+
+    func phonemize(text: String, language: String?) throws -> (phonemes: String, tokens: [MToken]) {
         let british = language?.lowercased().contains("gb") == true
-        let g2p = try getG2P(british: british)
-        let (phonemes, _) = g2p.phonemize(text: text)
-        return phonemes
+        return try getG2P(british: british).phonemize(text: text)
     }
 
     private func getG2P(british: Bool) throws -> EnglishG2P {

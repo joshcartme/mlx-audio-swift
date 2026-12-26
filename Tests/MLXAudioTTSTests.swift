@@ -2548,7 +2548,7 @@ private let kokoroConfigJSON = """
 }
 """
 
-private func makeKokoroConfig() throws -> KokoroConfig {
+func makeKokoroConfig() throws -> KokoroConfig {
     try JSONDecoder().decode(KokoroConfig.self, from: kokoroConfigJSON.data(using: .utf8)!)
 }
 
