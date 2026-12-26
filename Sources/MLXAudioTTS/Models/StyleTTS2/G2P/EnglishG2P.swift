@@ -405,6 +405,7 @@ final class EnglishG2P {
     }
 
     var tokens = tokenize(preprocessedText: pre)
+    TagCorrection.apply(to: tokens)
     tokens = foldLeft(tokens)
     
     let words = retokenize(tokens)
