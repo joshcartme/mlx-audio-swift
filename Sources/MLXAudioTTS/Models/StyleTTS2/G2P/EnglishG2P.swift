@@ -442,6 +442,7 @@ final class EnglishG2P {
     }
 
     var tokens = tokenize(preprocessedText: pre)
+    TagCorrection.apply(to: tokens)
     let tenses = VerbTense.tags(for: tokens)
     tokens = foldLeft(tokens)
     Self.expandAbbreviations(tokens)
